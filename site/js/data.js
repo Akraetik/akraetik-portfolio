@@ -1,0 +1,109 @@
+/*
+  akraetik.com | site data
+  This is the one file you edit to change topics, channels and videos.
+
+  Topic order on the site follows how many videos each topic has in VIDEOS below.
+  Most videos goes first. Ties keep the order written here.
+  The first four topics also color the headline words on the home page.
+
+  Text in square brackets, like the series names below, is a placeholder to fill in before launch.
+*/
+window.AKRAETIK = {
+  site: {
+    blog: 'https://akraetik.life',
+    resume: 'https://danielmckinlay.com',
+    x: 'https://x.com/akraetik',
+    xHandle: '@akraetik',
+    // Leave empty to hide the email line on the Channels page.
+    contactEmail: '',
+    // Feed of akraetik.life posts tagged for akraetik.com. See js/latest.js.
+    feedUrl: 'https://akraetik.life/feeds/akraetik.js'
+  },
+
+  topics: [
+    {
+      id: 'airsoft', label: 'Airsoft', name: 'Airsoft',
+      color: '#E8772E', tint: '#3A2416',
+      blurb: 'Games, events and field days. Plus training series on drills, movement and small-unit tactics.',
+      series: ['Games and Events', 'Training 1 | [SERIES NAME]', 'Training 2 | [SERIES NAME]', 'Training 3 | [SERIES NAME]'],
+      channels: [
+        { platform: 'YouTube', name: '', url: '' },
+        { platform: 'Rumble', name: '', url: '' }
+      ]
+    },
+    {
+      id: 'humor', label: 'Humor', name: 'Humor',
+      color: '#B7E04A', tint: '#26300F',
+      blurb: 'The funny side. Bits, skits and outtakes.',
+      series: ['[SERIES NAME]'],
+      channels: [
+        { platform: 'YouTube', name: '', url: '' },
+        { platform: 'Rumble', name: '', url: '' }
+      ]
+    },
+    {
+      id: 'travel', label: 'Travel', name: 'Travel with Galina',
+      color: '#2EC4B6', tint: '#0F302D',
+      status: 'Coming soon',
+      blurb: 'Galina and I on the road in our van. We visit local churches and look for local medicinal plants.',
+      series: ['Van Life', 'Local Churches', 'Medicinal Plants'],
+      channels: [
+        { platform: 'YouTube', name: '', url: '' },
+        { platform: 'Rumble', name: '', url: '' }
+      ]
+    },
+    {
+      id: 'faith', label: 'Faith', name: 'Faith',
+      color: '#F2C14E', tint: '#352C12',
+      blurb: 'Bible study and what I am learning in the faith.',
+      series: ['Bible Study', '[SERIES NAME]'],
+      channels: [
+        { platform: 'YouTube', name: '', url: '' },
+        { platform: 'Rumble', name: '', url: '' }
+      ]
+    },
+    {
+      id: 'music', label: 'Music', name: 'Music',
+      color: '#E2557F', tint: '#3A1824',
+      blurb: 'Original songs, worship music and acoustic covers. Some videos teach the songs.',
+      series: ['Originals', 'Worship', 'Acoustic Covers', 'Teaching Covers'],
+      channels: [
+        { platform: 'YouTube', name: '', url: '' },
+        { platform: 'Rumble', name: '', url: '' }
+      ]
+    },
+    {
+      id: 'tech', label: 'Tech', name: 'Tech',
+      color: '#6C8EF2', tint: '#1A2340',
+      blurb: 'Work, tools and technical products. What I build and what I use.',
+      series: ['[SERIES NAME]'],
+      channels: [
+        { platform: 'YouTube', name: 'Akraetik Labs', url: 'https://www.youtube.com/@AkraetikLabs' },
+        { platform: 'Rumble', name: 'Akraetik Labs', url: 'https://rumble.com/user/AkraetikLabs' }
+      ]
+    }
+  ],
+
+  /*
+    One entry per video. Newest first is worked out from the date.
+      topic:     one of the topic ids above
+      series:    one of that topic's series names
+      title:     the video title
+      date:      'YYYY-MM-DD'
+      url:       link to the video on YouTube or Rumble
+      youtubeId: optional. The id after watch?v= on YouTube. Gives a thumbnail on its own.
+      thumb:     optional. Any image link, for Rumble videos or your own thumbnails.
+      length:    optional. Like '12:34'
+    Example:
+      { topic: 'tech', series: 'Series name', title: 'My video title', date: '2026-12-01',
+        url: 'https://www.youtube.com/watch?v=VIDEO_ID', youtubeId: 'VIDEO_ID', length: '12:34' },
+  */
+  videos: [
+  ],
+
+  /*
+    The video at the top of the home page. Same fields as a video above.
+    Leave as null to show the newest video instead.
+  */
+  featured: null
+};
