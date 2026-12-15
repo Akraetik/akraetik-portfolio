@@ -1,0 +1,36 @@
+/* akraetik.com | home page */
+
+/* Topic cards */
+.hero { padding-top: 32px; padding-bottom: 40px; }
+.hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; margin-bottom: 24px; }
+.hero-title { font-weight: 700; font-size: clamp(36px, 5vw, 64px); }
+.hero-sub { font-size: 17px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 12px;
+  min-height: min(64vh, 540px); padding: 22px;
+  background: var(--c); color: var(--bg);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.card:hover { color: var(--bg); transform: translateY(-3px); filter: brightness(1.06); }
+.card > * { position: relative; }
+.card > .card-icon { position: absolute; right: -18px; top: 40%; width: 170px; height: 170px; opacity: 0.18; color: var(--bg); pointer-events: none; }
+.card-status { font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.card-name { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; text-transform: uppercase; }
+.card-blurb { font-size: 15px; line-height: 1.45; }
+.card-grow { flex-grow: 1; }
+.card-series { font-size: 13px; font-weight: 600; border-top: 1px solid var(--bg); padding-top: 10px; }
+.card-cta { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { min-height: 300px; }
+}
+@media (max-width: 620px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .card { min-height: 0; padding: 16px; gap: 8px; }
+  .card-blurb, .card-series { display: none; }
+  .card-name { font-size: 26px; }
+  .card > .card-icon { top: auto; bottom: -14px; width: 96px; height: 96px; }
+}

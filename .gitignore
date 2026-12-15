@@ -1,0 +1,7 @@
+# PR notes that come inside each zip. Read them, then leave them out of the repo.
+PR.md
+
+.DS_Store
+Thumbs.db
+node_modules/
+*.log

@@ -1,0 +1,84 @@
+/* akraetik.com | shared look for every page */
+:root {
+  --bg: #1C1916;
+  --panel: #221E1B;
+  --slot: #2B2622;
+  --line: #3A342E;
+  --line-2: #4A423B;
+  --text: #F2ECE4;
+  --muted: #C9BFB3;
+  --dim: #A89E93;
+  --accent: #E8772E;
+  --accent-hover: #F59A57;
+  --display: Oswald, "Arial Narrow", sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent-hover); outline-offset: 2px; }
+section { scroll-margin-top: 90px; }
+h1, h2, h3 { margin: 0; font-family: var(--display); text-transform: uppercase; line-height: 1; }
+p { margin: 0; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.wrap-narrow { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--bg); padding: 10px 14px; z-index: 20; }
+.skip-link:focus { left: 12px; top: 12px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
+.brand:hover { color: var(--text); }
+.brand-mark { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; color: var(--accent); }
+.brand-name { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: 0.14em; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--display); font-weight: 500; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+.main-nav a { color: var(--text); padding: 10px 0; border-bottom: 2px solid transparent; }
+.main-nav a:hover { color: var(--accent-hover); }
+.main-nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 22px; border: 1px solid transparent; font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.btn-solid { background: var(--accent); color: var(--bg); }
+.btn-solid:hover { background: var(--accent-hover); color: var(--bg); }
+.btn-ghost { background: transparent; border-color: var(--text); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent-hover); color: var(--accent-hover); }
+.btn-small { padding: 10px 16px; font-size: 15px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Section heads */
+.kicker { font-family: var(--display); font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.section-title { font-weight: 700; font-size: 48px; }
+.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+.page-title { font-weight: 700; font-size: clamp(40px, 5vw, 64px); }
+.page-sub { font-size: 16px; color: var(--muted); max-width: 560px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer .wrap-narrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 32px; padding-bottom: 48px; font-size: 14px; color: var(--dim); }
+.footer-mark { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+
+@media (max-width: 620px) {
+  .brand-mark { font-size: 34px; }
+  .brand-name { font-size: 19px; }
+  .main-nav { gap: 2px 16px; font-size: 15px; order: 3; width: 100%; }
+  .section-title { font-size: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
