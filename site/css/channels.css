@@ -1,0 +1,45 @@
+/* akraetik.com | channels page */
+.channels { padding-top: 48px; padding-bottom: 72px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  min-height: 44px; padding: 10px 18px; border: 1px solid var(--line-2); background: transparent; color: var(--text);
+  font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.tab:hover { border-color: var(--c); }
+.tab-dot { width: 10px; height: 10px; background: var(--c); display: inline-block; }
+.tab[aria-selected="true"] { background: var(--c); border-color: var(--c); color: var(--bg); font-weight: 600; }
+.tab[aria-selected="true"] .tab-dot { display: none; }
+
+.panel { background: var(--t, var(--panel)); border-top: 6px solid var(--c, var(--accent)); padding: 28px 28px 32px; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; margin-bottom: 20px; }
+.panel-text { flex: 1 1 420px; min-width: 0; }
+.panel-name { font-family: var(--display); font-size: 36px; font-weight: 700; line-height: 1.05; text-transform: uppercase; color: var(--c); }
+.panel-blurb { margin-top: 8px; color: var(--muted); }
+.panel-status { font-family: var(--display); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
+.rows { display: grid; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 18px; background: var(--bg); border-left: 4px solid var(--c); }
+.row-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0; }
+.row-platform { min-width: 86px; font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
+.row-name { font-family: var(--display); font-size: 22px; font-weight: 600; }
+.row-link { border: 1px solid var(--c); color: var(--text); padding: 10px 16px; font-size: 14px; font-weight: 600; }
+.row-link:hover { background: var(--c); color: var(--bg); }
+.row-soon { border: 1px dashed var(--line-2); color: var(--dim); padding: 10px 16px; font-size: 14px; }
+.panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.panel-foot .btn { background: var(--c); color: var(--bg); font-size: 15px; }
+.panel-foot .btn:hover { filter: brightness(1.08); color: var(--bg); }
+.panel-series { font-size: 14px; color: var(--dim); }
+
+.contact-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 28px; }
+.contact-card { border: 1px solid var(--line); padding: 22px; }
+.contact-kicker { margin-bottom: 6px; font-family: var(--display); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.contact-title { margin-bottom: 4px; font-family: var(--display); font-size: 22px; font-weight: 600; }
+.contact-card a { font-size: 15px; font-weight: 600; }
+
+@media (max-width: 620px) {
+  .channels { padding-top: 32px; }
+  .panel { padding: 22px 18px 24px; }
+  .panel-name { font-size: 30px; }
+  .tab { padding: 10px 14px; }
+}

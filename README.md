@@ -23,8 +23,14 @@ Then open http://localhost:8080. Opening `index.html` straight from the folder w
 | `site/js/home.js` | Home page cards, headline colors and the featured video |
 | `site/js/latest.js` | Latest posts, loaded from akraetik.life |
 | `site/img/portrait.jpg` | About photo |
+| `site/portfolio/index.html` | Portfolio page: one row per topic |
+| `site/js/portfolio.js` | Topic checks, series buttons and the rows |
+| `site/channels/index.html` | Channels page: a tab per topic |
+| `site/js/channels.js` | Topic tabs and channel links |
 | `site/css/base.css` | Colors, header, footer and buttons |
 | `site/css/home.css` | Home page styles |
+| `site/css/portfolio.css` | Portfolio styles |
+| `site/css/channels.css` | Channels styles |
 
 ## Topic order
 
@@ -37,3 +43,15 @@ The Latest section loads the feed named in `data.js` (`site.feedUrl`) from akrae
 ## Featured video
 
 Set `featured` in `data.js` to one video. Leave it as `null` to show the newest video. With no videos yet, the home page shows a "coming soon" frame.
+
+## Adding a video
+
+Add one line to `videos` in `site/js/data.js`. The comment above the list shows every field. A YouTube video only needs its id for the thumbnail. A Rumble video needs a `thumb` link if you want a picture. The row, the newest badge and the topic order all update on their own.
+
+Links like `/portfolio/?topics=music` or `/portfolio/?topics=music&series=Worship` open the portfolio with those choices made.
+
+## Adding a channel
+
+Each topic in `site/js/data.js` has a `channels` list. Fill in `name` and `url`. A channel with no `url` shows "Link coming soon". Add more lines for more channels on the same topic.
+
+Set `site.contactEmail` to show an email on the Channels page. Left empty, the contact card points to X.
