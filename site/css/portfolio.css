@@ -1,0 +1,61 @@
+/* akraetik.com | portfolio page */
+.portfolio { padding-top: 48px; padding-bottom: 72px; }
+
+/* Topic checks */
+.checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.check {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px;
+  border: 1px solid var(--line-2); background: transparent; color: var(--muted);
+  font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+}
+.check:hover { color: var(--text); border-color: var(--c, var(--text)); }
+.check-box { width: 18px; height: 18px; border: 2px solid var(--c); display: inline-flex; align-items: center; justify-content: center; }
+.check[aria-pressed="true"] { border-color: var(--c); background: var(--t); color: var(--text); font-weight: 600; }
+.check[aria-pressed="true"] .check-box { background: var(--c); }
+.check-all[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* Series panel, shown when one topic is checked */
+.series-panel { padding: 18px 22px; margin-bottom: 24px; background: var(--t); border-top: 6px solid var(--c); }
+.series-name { font-family: var(--display); font-size: 28px; font-weight: 700; text-transform: uppercase; color: var(--c); }
+.series-blurb { margin: 4px 0 14px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-2); background: transparent; color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; }
+.chip:hover { border-color: var(--c); }
+.chip[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: var(--bg); font-weight: 600; }
+
+.count { margin-bottom: 16px; font-size: 14px; color: var(--dim); }
+.empty { padding: 48px 24px; border: 1px dashed var(--line-2); text-align: center; color: var(--muted); }
+
+/* Rows */
+.shelves { display: grid; gap: 40px; }
+.shelf-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; padding-left: 14px; border-left: 6px solid var(--c); }
+.shelf-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-width: 0; }
+.shelf-name { font-weight: 700; font-size: 30px; line-height: 1.1; color: var(--c); }
+.shelf-count { font-size: 14px; color: var(--dim); }
+.shelf-arrows { display: flex; gap: 8px; }
+.shelf-arrows[hidden] { display: none; }
+.arrow { width: 44px; height: 44px; border: 1px solid var(--line-2); background: transparent; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.arrow-next { border-color: var(--c); }
+.arrow:hover { background: var(--panel); }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+.shelf {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; -webkit-overflow-scrolling: touch;
+}
+.tile { flex: 0 0 clamp(240px, 21vw, 290px); scroll-snap-align: start; min-width: 0; color: var(--text); }
+a.tile:hover { color: var(--text); }
+a.tile:hover .thumb { outline: 2px solid var(--c); outline-offset: -2px; }
+.thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--t); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--c); }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb-badge { position: absolute; left: 10px; top: 10px; z-index: 1; background: var(--c); color: var(--bg); font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 8px; }
+.thumb-length { position: absolute; right: 10px; bottom: 10px; z-index: 1; background: var(--bg); color: var(--text); font-size: 12px; padding: 3px 6px; }
+.tile-title { margin-top: 10px; font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1.25; }
+.tile-meta { margin-top: 2px; font-size: 14px; color: var(--dim); }
+.tile-soon .thumb { border: 1px dashed var(--c); background: transparent; }
+
+@media (max-width: 620px) {
+  .portfolio { padding-top: 32px; }
+  .shelf-arrows { display: none; }
+  .tile { flex-basis: 78vw; }
+  .shelf-name { font-size: 26px; }
+}
