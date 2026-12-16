@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1C1916">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/contact.css">
+<title>Contact | Akraetik</title>
+<meta name="description" content="Send Akraetik a message. Ideas to work on together, videos you want to see, suggestions and criticism.">
+<meta property="og:title" content="Contact | Akraetik">
+<meta property="og:description" content="Send me a message.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akraetik.com/contact/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="akraetik.com home">
+      <span class="brand-mark">Æ</span>
+      <span class="brand-name">AKRAETIK</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/channels/">Channels</a>
+      <a href="/#latest">Latest</a>
+      <a href="/#about">About</a>
+      <a href="/contact/" aria-current="page">Contact</a>
+    </nav>
+    <a class="btn btn-solid btn-small" href="/channels/">Find my channels</a>
+  </div>
+</header>
+<main id="main" class="wrap-narrow contact-page">
+  <div class="page-head">
+    <h1 class="page-title">Send me a message</h1>
+    <p class="page-sub">Something to work on together. A video you want to see. A suggestion or a criticism. All welcome.</p>
+  </div>
+  <div class="contact-layout">
+    <div class="form-box">
+      <form id="contact-form" novalidate hidden>
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+          <span class="field-hint">So I can write back.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Message</span>
+          <textarea id="cf-message" name="message" rows="7" maxlength="5000" required></textarea>
+        </label>
+        <div class="trap" aria-hidden="true">
+          <label>Leave this empty <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button id="cf-send" class="btn btn-solid" type="submit">Send message</button>
+        <p id="cf-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div id="form-off" class="form-off">
+        <p class="form-off-title">Email me</p>
+        <p>Write to me any time.</p>
+        <p><a id="form-off-email" class="btn btn-solid" href="https://x.com/akraetik">Message me on X</a></p>
+      </div>
+    </div>
+    <aside class="reach" aria-label="Other ways to reach me">
+      <p class="reach-label">Or reach me here</p>
+      <ul class="reach-list">
+        <li id="reach-email-row" hidden><span class="reach-kind">Email</span><a id="reach-email" href="#"></a></li>
+        <li><span class="reach-kind">X</span><a href="https://x.com/akraetik">@akraetik</a></li>
+        <li><span class="reach-kind">Blog</span><a href="https://akraetik.life">akraetik.life</a></li>
+        <li><span class="reach-kind">Resume and professional work</span><a href="https://danielmckinlay.com">danielmckinlay.com</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap-narrow">
+    <span><span class="footer-mark">Æ</span> akraetik.com</span>
+    <span class="footer-links">
+      <span>Blog | <a href="https://akraetik.life">akraetik.life</a></span>
+      <span>Resume and professional work | <a href="https://danielmckinlay.com">danielmckinlay.com</a></span>
+      <span>Contact | <a href="/contact/">Send me a message</a></span>
+    </span>
+  </div>
+</footer>
+<script src="/js/data.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/contact.js"></script>
+</body>
+</html>

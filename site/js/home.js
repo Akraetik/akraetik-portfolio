@@ -57,6 +57,6 @@
   var buttons = document.getElementById('contact-buttons');
   var line = document.getElementById('contact-email');
   if (!buttons || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
-  buttons.insertAdjacentHTML('afterbegin', '<a class="btn btn-solid" href="mailto:' + AK.esc(email) + '">Email me</a>');
+  buttons.insertAdjacentHTML('beforeend', '<a class="btn btn-ghost" href="mailto:' + AK.esc(email) + '">Email me</a>');
   if (line) { line.textContent = email; line.hidden = false; }
 })();

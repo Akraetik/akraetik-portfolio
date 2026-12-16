@@ -14,8 +14,11 @@ window.AKRAETIK = {
     resume: 'https://danielmckinlay.com',
     x: 'https://x.com/akraetik',
     xHandle: '@akraetik',
-    // Shows an Email me button in Contact and on the Channels page. Leave empty to hide it.
+    // Shows an Email me button on the home page and your address on the Contact page. Leave empty to hide it.
     contactEmail: 'akraetik@gmail.com',
+    // Contact form. Paste ContactFormUrl from the contact-form stack's Outputs (see DEPLOY.md).
+    // Left empty, the Contact page shows your email instead of the form.
+    contactFormUrl: '',
     // Feed of akraetik.life posts tagged for akraetik.com. See js/latest.js.
     feedUrl: 'https://akraetik.life/feeds/akraetik.js'
   },
