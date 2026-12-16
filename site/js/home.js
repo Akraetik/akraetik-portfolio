@@ -49,3 +49,14 @@
     ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(v.title) + '">' + inner + '</a>'
     : inner;
 })();
+
+/* Contact. The email button and address show only when data.js has a valid contactEmail. */
+(function () {
+  var AK = window.AK;
+  var email = AK.data.site.contactEmail;
+  var buttons = document.getElementById('contact-buttons');
+  var line = document.getElementById('contact-email');
+  if (!buttons || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+  buttons.insertAdjacentHTML('afterbegin', '<a class="btn btn-solid" href="mailto:' + AK.esc(email) + '">Email me</a>');
+  if (line) { line.textContent = email; line.hidden = false; }
+})();
