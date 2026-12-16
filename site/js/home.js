@@ -26,3 +26,26 @@
     }).join('');
   }
 })();
+
+/* Featured video. Uses data.js "featured", or the newest video when that is null. */
+(function () {
+  var AK = window.AK;
+  var esc = AK.esc;
+  var box = document.getElementById('featured-video');
+  if (!box) return;
+  var v = AK.data.featured || AK.videos()[0];
+  if (!v || !v.title) return; // keep the "coming soon" frame
+  var t = AK.topicById(v.topic);
+  var url = AK.safeUrl(v.url);
+  var thumb = AK.thumbUrl(v);
+  var meta = [t ? t.name : '', v.length, AK.formatDate(v.date)].filter(Boolean).join(' | ');
+  var frame = '<div class="video-frame">' +
+    (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : '') +
+    '<span class="video-badge">Featured</span>' +
+    '<span class="play-dot" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>' +
+    '</div>';
+  var inner = frame + '<p class="featured-title">' + esc(v.title) + '</p><p class="featured-meta">' + esc(meta) + '</p>';
+  box.innerHTML = url
+    ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(v.title) + '">' + inner + '</a>'
+    : inner;
+})();
