@@ -57,7 +57,7 @@ Links like `/portfolio/?topics=music` or `/portfolio/?topics=music&series=Worshi
 
 Each topic in `site/js/data.js` has a `channels` list. Fill in `name` and `url`. A channel with no `url` shows "Link coming soon". Add more lines for more channels on the same topic.
 
-Set `site.contactEmail` to show an email on the Channels page. Left empty, the contact card points to X.
+Set `site.contactEmail` to add an "Email me" button to the Contact section on the home page and to the contact card on the Channels page. Left empty, both point to X.
 
 ## Deploying
 

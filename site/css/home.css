@@ -94,9 +94,18 @@
 .def-more { margin-top: 8px; font-size: 14px; color: var(--dim); }
 .def-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
+.contact { padding-bottom: 72px; }
+.contact-box { padding: 32px; background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--accent); }
+.contact-label { margin-bottom: 6px; font-family: var(--display); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.contact-box .section-title { margin-bottom: 14px; }
+.contact-box > p { margin-bottom: 20px; color: var(--muted); max-width: 640px; }
+.contact-box > p.contact-email { margin-top: -8px; color: var(--text); font-weight: 600; }
+
 @media (max-width: 620px) {
   .blog-band { padding: 20px; }
   .blog-band-title { font-size: 24px; }
   .featured, .craft, .about { padding-top: 48px; padding-bottom: 48px; gap: 28px; }
+  .contact { padding-bottom: 48px; }
+  .contact-box { padding: 22px; }
   .play-dot { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
 }
