@@ -45,10 +45,10 @@ window.AKRAETIK = {
       ]
     },
     {
-      id: 'travel', label: 'Travel', name: 'Travel with Galina',
+      id: 'travel', label: 'Travel', name: 'Travel',
       color: '#2EC4B6', tint: '#0F302D',
       status: 'Coming soon',
-      blurb: 'Galina and I on the road in our van. We visit local churches and look for local medicinal plants.',
+      blurb: 'Travel vlog. Local churches and medicinal herbs and plants. Music. Culture.',
       series: ['Van Life', 'Local Churches', 'Medicinal Plants'],
       channels: [
         { platform: 'YouTube', name: '', url: '' },
