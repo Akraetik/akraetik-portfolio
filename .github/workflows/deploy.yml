@@ -1,0 +1,65 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-akraetik-com
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      REGION: ${{ vars.AWS_REGION }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Check the deploy settings
+        run: |
+          for name in S3_BUCKET DISTRIBUTION_ID ROLE_ARN REGION; do
+            if [ -z "${!name}" ]; then
+              echo "::error::A repo variable is missing ($name). See DEPLOY.md, step 5."
+              exit 1
+            fi
+          done
+
+      - name: Warn about placeholders left in the site
+        run: |
+          if grep -rnoE "\[[A-Z][A-Z ]+\]" site/ ; then
+            echo "::warning::Some [PLACEHOLDER] text is still in the site. The list is above."
+          fi
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Upload files except pages
+        run: |
+          aws s3 sync site/ "s3://$S3_BUCKET" --delete \
+            --exclude "*.html" \
+            --cache-control "public, max-age=3600"
+
+      - name: Upload pages
+        run: |
+          aws s3 sync site/ "s3://$S3_BUCKET" --delete \
+            --exclude "*" --include "*.html" \
+            --cache-control "public, max-age=0, must-revalidate"
+
+      - name: Clear the CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*"

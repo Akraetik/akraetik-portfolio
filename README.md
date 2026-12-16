@@ -31,6 +31,9 @@ Then open http://localhost:8080. Opening `index.html` straight from the folder w
 | `site/css/home.css` | Home page styles |
 | `site/css/portfolio.css` | Portfolio styles |
 | `site/css/channels.css` | Channels styles |
+| `infra/akraetik-com.yml` | AWS setup: S3, CloudFront and the deploy role |
+| `.github/workflows/deploy.yml` | Uploads the site to AWS on every merge to `main` |
+| `DEPLOY.md` | One-time AWS steps |
 
 ## Topic order
 
@@ -55,3 +58,11 @@ Links like `/portfolio/?topics=music` or `/portfolio/?topics=music&series=Worshi
 Each topic in `site/js/data.js` has a `channels` list. Fill in `name` and `url`. A channel with no `url` shows "Link coming soon". Add more lines for more channels on the same topic.
 
 Set `site.contactEmail` to show an email on the Channels page. Left empty, the contact card points to X.
+
+## Deploying
+
+Every merge to `main` uploads `site/` to S3 and clears the CloudFront cache. The one-time AWS setup is in [DEPLOY.md](DEPLOY.md).
+
+## Before launch
+
+Search the site for `[` to find placeholders. The deploy workflow lists them too. Right now they are the series names in `data.js` marked `[SERIES NAME]`. Channel links that are still empty show "Link coming soon" on their own.
