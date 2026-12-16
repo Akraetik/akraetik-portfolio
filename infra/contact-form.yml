@@ -1,0 +1,197 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Contact form for akraetik.com. An HTTP API takes the form post, a Lambda
+  checks it, and SES emails it to you with the sender as Reply-To.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: akraetik.com
+    Description: Domain the email is sent from. SES verifies it with DKIM records you add at Namecheap.
+  FromAddress:
+    Type: String
+    Default: contact@akraetik.com
+    Description: Sender address on that domain. It needs no mailbox.
+  ToAddress:
+    Type: String
+    Default: akraetik@gmail.com
+    Description: Where messages go. SES emails this address a link to click once.
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: https://akraetik.com,https://www.akraetik.com
+    Description: Sites allowed to post to the form.
+
+Resources:
+  DomainIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref DomainName
+
+  InboxIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref ToAddress
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: send-contact-email
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource:
+                  - !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${DomainName}
+                  - !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${ToAddress}
+
+  FunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-send
+      RetentionInDays: 30
+
+  SendFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: FunctionLogs
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-send
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 10
+      MemorySize: 128
+      Role: !GetAtt FunctionRole.Arn
+      Environment:
+        Variables:
+          FROM_ADDRESS: !Ref FromAddress
+          TO_ADDRESS: !Ref ToAddress
+      Code:
+        ZipFile: |
+          import base64, json, os, re
+          import boto3
+
+          ses = boto3.client('sesv2')
+          EMAIL = re.compile(r'^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$')
+          CTRL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f]')
+
+
+          def reply(code, ok, error=None):
+              body = {'ok': ok}
+              if error:
+                  body['error'] = error
+              return {'statusCode': code, 'headers': {'Content-Type': 'application/json'}, 'body': json.dumps(body)}
+
+
+          def handler(event, context):
+              raw = event.get('body') or ''
+              try:
+                  if event.get('isBase64Encoded'):
+                      raw = base64.b64decode(raw).decode('utf-8')
+                  if len(raw) > 20000:
+                      return reply(413, False, 'too_long')
+                  data = json.loads(raw)
+              except Exception:
+                  return reply(400, False, 'bad_request')
+              if not isinstance(data, dict):
+                  return reply(400, False, 'bad_request')
+
+              # Bots fill the hidden field or post at once. Tell them it worked and send nothing.
+              if str(data.get('website') or '').strip():
+                  return reply(200, True)
+              try:
+                  if int(data.get('elapsed') or 0) < 3000:
+                      return reply(200, True)
+              except (TypeError, ValueError):
+                  return reply(200, True)
+
+              name = CTRL.sub(' ', str(data.get('name') or '')).replace('\n', ' ').strip()
+              email = str(data.get('email') or '').strip()
+              message = CTRL.sub('', str(data.get('message') or '')).strip()
+              if not name or len(name) > 100:
+                  return reply(400, False, 'name')
+              if len(email) > 200 or not EMAIL.match(email):
+                  return reply(400, False, 'email')
+              if not message or len(message) > 5000:
+                  return reply(400, False, 'message')
+
+              try:
+                  ses.send_email(
+                      FromEmailAddress=os.environ['FROM_ADDRESS'],
+                      Destination={'ToAddresses': [os.environ['TO_ADDRESS']]},
+                      ReplyToAddresses=[email],
+                      Content={'Simple': {
+                          'Subject': {'Data': 'akraetik.com message from ' + name, 'Charset': 'UTF-8'},
+                          'Body': {'Text': {'Data': 'From: ' + name + ' <' + email + '>\n\n' + message + '\n\nSent from the contact form on akraetik.com. Reply to answer them.', 'Charset': 'UTF-8'}}
+                      }}
+                  )
+              except Exception as e:
+                  print('send failed:', repr(e))
+                  return reply(502, False, 'send_failed')
+              return reply(200, True)
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub ${AWS::StackName}-api
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+        MaxAge: 3600
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt SendFunction.Arn
+      PayloadFormatVersion: '2.0'
+
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /contact
+      Target: !Sub integrations/${Integration}
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 1
+        ThrottlingBurstLimit: 5
+
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref SendFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/POST/contact
+
+Outputs:
+  ContactFormUrl:
+    Description: Paste this into contactFormUrl in site/js/data.js.
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/contact
+  DkimRecord1:
+    Description: Namecheap CNAME. Host is the part before .akraetik.com.
+    Value: !Sub '${DomainIdentity.DkimDNSTokenName1} -> ${DomainIdentity.DkimDNSTokenValue1}'
+  DkimRecord2:
+    Description: Namecheap CNAME. Host is the part before .akraetik.com.
+    Value: !Sub '${DomainIdentity.DkimDNSTokenName2} -> ${DomainIdentity.DkimDNSTokenValue2}'
+  DkimRecord3:
+    Description: Namecheap CNAME. Host is the part before .akraetik.com.
+    Value: !Sub '${DomainIdentity.DkimDNSTokenName3} -> ${DomainIdentity.DkimDNSTokenValue3}'

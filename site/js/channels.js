@@ -72,12 +72,5 @@
     render(true);
   });
 
-  // Email shows only when data.js has one.
-  var email = AK.data.site.contactEmail;
-  var card = document.getElementById('contact-card');
-  if (card && email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    card.querySelector('a').outerHTML = '<a href="mailto:' + esc(email) + '">' + esc(email) + '</a>';
-  }
-
   render(false);
 })();

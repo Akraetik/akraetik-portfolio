@@ -64,6 +64,23 @@ Merge to `main`, or open **Actions > Deploy to AWS > Run workflow**. When it goe
 
 The workflow warns, without failing, when `[PLACEHOLDER]` text is still in the site. The warning lists each one.
 
+## 8. Turn on the contact form
+
+Do this once the site is live. Until then the Contact page shows your email.
+
+1. Open **CloudFormation** in the same region. **Create stack > With new resources**. Upload `infra/contact-form.yml` and name the stack `akraetik-contact`.
+2. Leave the parameters as they are: mail goes from `contact@akraetik.com` to `akraetik@gmail.com`. Change `ToAddress` if you want it somewhere else.
+3. Tick the IAM box on the last page. That box is yours to tick. It allows the Lambda's role.
+4. SES emails `akraetik@gmail.com` a verification link. Click it.
+5. In **Outputs**, `DkimRecord1` to `3` each read `name -> value`. Add each as a **CNAME Record** in Namecheap. Host is the name without `.akraetik.com`. Value is the part after the arrow.
+6. Open **Amazon SES > Identities**. Wait until `akraetik.com` and `akraetik@gmail.com` both say **Verified**. DNS can take up to an hour.
+7. Copy `ContactFormUrl` from Outputs into `contactFormUrl` in `site/js/data.js`. Commit to `main`. That deploys it.
+8. Send yourself a test message from https://akraetik.com/contact/. Hit Reply in Gmail to check it goes back to the sender.
+
+SES starts every account in its sandbox. That's fine here. The sandbox only limits who you can send to, and this form only sends to your own verified address.
+
+If a message doesn't arrive, check Gmail's spam folder first. Then look at **CloudWatch > Log groups > /aws/lambda/akraetik-contact-send**.
+
 ## How it fits together
 
 - The bucket is private. Only CloudFront can read it.
@@ -72,7 +89,8 @@ The workflow warns, without failing, when `[PLACEHOLDER]` text is still in the s
 - Missing pages show `404.html`.
 - Pages are uploaded with no browser caching. Other files cache for an hour. Each deploy clears the CloudFront cache.
 - CloudFront's always-free tier covers 1 TB of traffic and 10 million requests a month. S3 storage for a site this size costs pennies.
+- The contact form: the API takes one message a second at most, with short bursts of five. Bots that fill a hidden field or post within three seconds get a fake "sent" and nothing goes out. A few messages a month cost nothing; SES charges 10 cents per thousand emails.
 
 ## Taking it down
 
-Delete the `akraetik-com` stack. The bucket stays on purpose so nothing is lost. Empty and delete it by hand if you want it gone.
+Delete the `akraetik-contact` stack first, then the `akraetik-com` stack. The bucket stays on purpose so nothing is lost. Empty and delete it by hand if you want it gone.

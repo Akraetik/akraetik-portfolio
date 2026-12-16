@@ -31,7 +31,11 @@ Then open http://localhost:8080. Opening `index.html` straight from the folder w
 | `site/css/home.css` | Home page styles |
 | `site/css/portfolio.css` | Portfolio styles |
 | `site/css/channels.css` | Channels styles |
+| `site/contact/index.html` | Contact page: the message form |
+| `site/js/contact.js` | Sends the form to the contact API |
+| `site/css/contact.css` | Contact styles |
 | `infra/akraetik-com.yml` | AWS setup: S3, CloudFront and the deploy role |
+| `infra/contact-form.yml` | AWS contact form: API, Lambda and SES |
 | `.github/workflows/deploy.yml` | Uploads the site to AWS on every merge to `main` |
 | `DEPLOY.md` | One-time AWS steps |
 
@@ -57,7 +61,15 @@ Links like `/portfolio/?topics=music` or `/portfolio/?topics=music&series=Worshi
 
 Each topic in `site/js/data.js` has a `channels` list. Fill in `name` and `url`. A channel with no `url` shows "Link coming soon". Add more lines for more channels on the same topic.
 
-Set `site.contactEmail` to add an "Email me" button to the Contact section on the home page and to the contact card on the Channels page. Left empty, both point to X.
+
+## Contact
+
+The Contact page has a form that emails you. It posts to a small AWS API set up by `infra/contact-form.yml` (DEPLOY.md step 8).
+
+- `site.contactFormUrl` in `data.js`: the form's address. Left empty, the page shows your email in place of the form.
+- `site.contactEmail`: shown on the Contact page and as an "Email me" button on the home page. Empty it to hide it.
+
+The form only works on akraetik.com itself. A local preview shows the form, but the API refuses posts from localhost.
 
 ## Deploying
 
