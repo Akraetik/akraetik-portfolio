@@ -4,11 +4,12 @@
   akraetik.life publishes a feed script for each site. This page loads the one
   named in data.js (site.feedUrl) and shows the three newest posts.
 
-  The feed is read in a forgiving way, because the field names come from akraetik.life:
-    - posts can arrive in window.SITE.posts (the same way danielmckinlay.com reads its feed),
-      or in window.AKRAETIK_FEED, as an array or as { posts: [...] }
-    - each post can use title, date, tags or tag, excerpt or summary or body,
-      and url or link
+  akraetik.life writes feeds/akraetik-com.js. That script adds its posts to
+  window.AKRAETIK.posts. Each post has id, title, body, tags, primary, at and url.
+  The body uses akraetik.life's light markup: **bold**, *italic*, [label](url) and > quotes.
+
+  Older shapes still work: posts in window.SITE.posts (the way danielmckinlay.com reads
+  its feed) or in window.AKRAETIK_FEED, as an array or as { posts: [...] }.
   If the feed doesn't load, the section says so and the akraetik.life band still works.
 */
 (function () {
@@ -19,6 +20,8 @@
   var blog = AK.data.site.blog;
   var feedUrl = AK.safeUrl(AK.data.site.feedUrl);
 
+  var D = window.AKRAETIK || {};
+  var ownBefore = Array.isArray(D.posts) ? D.posts.length : 0;
   window.SITE = window.SITE || {};
   if (!Array.isArray(window.SITE.posts)) window.SITE.posts = [];
   var before = window.SITE.posts.length;
@@ -41,23 +44,42 @@
     return hit ? hit.color : '';
   }
 
+  // akraetik.life's light markup to plain text: [label](url), **bold**, *italic*, > quotes.
+  function plainText(s) {
+    return String(s || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '$1')
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/(^|[^*\w])\*([^*]+)\*(?![*\w])/g, '$1$2')
+      .replace(/^\s*>\s?/gm, '');
+  }
+
   function normalize(p) {
     var tags = p.tags || p.tag || p.categories || [];
     if (typeof tags === 'string') tags = [tags];
-    var text = String(first(p, ['excerpt', 'summary', 'short', 'body', 'content', 'text']))
-      .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    var raw = first(p, ['excerpt', 'summary', 'short', 'body', 'content', 'text']);
+    if (Array.isArray(raw)) raw = raw.join('\n\n');
+    var text = plainText(raw).replace(/\s+/g, ' ').trim();
+    var title = first(p, ['title', 'headline']);
+    if (!title && text) {
+      // akraetik.life allows posts with no title. Use the start of the text instead.
+      title = text.length > 60 ? text.slice(0, 57).replace(/\s+\S*$/, '') + '...' : text;
+      text = text.length > 60 ? text : '';
+    }
     if (text.length > 180) text = text.slice(0, 177).replace(/\s+\S*$/, '') + '...';
     return {
-      title: first(p, ['title', 'headline']) || 'Untitled post',
-      date: first(p, ['date', 'published', 'publishedAt', 'createdAt', 'created_at']),
-      tag: tags[0] || '',
+      title: title || 'Untitled post',
+      date: first(p, ['at', 'date', 'published', 'publishedAt', 'createdAt', 'created_at', 'sortAt']),
+      tag: p.primary || tags[0] || '',
       text: text,
       link: AK.safeUrl(first(p, ['url', 'link', 'permalink'])) || blog
     };
   }
 
   function render() {
-    var posts = asList(window.SITE.posts).slice(before)
+    var own = (window.AKRAETIK && Array.isArray(window.AKRAETIK.posts)) ? window.AKRAETIK.posts.slice(ownBefore) : [];
+    var posts = own
+      .concat(asList(window.SITE.posts).slice(before))
       .concat(asList(window.AKRAETIK_FEED))
       .map(normalize)
       .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })

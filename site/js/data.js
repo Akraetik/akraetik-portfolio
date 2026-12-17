@@ -19,8 +19,8 @@ window.AKRAETIK = {
     // Contact form. Paste ContactFormUrl from the contact-form stack's Outputs (see DEPLOY.md).
     // Left empty, the Contact page shows your email instead of the form.
     contactFormUrl: '',
-    // Feed of akraetik.life posts tagged for akraetik.com. See js/latest.js.
-    feedUrl: 'https://akraetik.life/feeds/akraetik.js'
+    // Feed of akraetik.life posts sent to akraetik.com. akraetik.life writes this file. See js/latest.js.
+    feedUrl: 'https://akraetik.life/feeds/akraetik-com.js'
   },
 
   topics: [
