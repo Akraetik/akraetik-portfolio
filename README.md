@@ -45,7 +45,7 @@ Topics sort by how many videos each one has in `data.js`. Most videos goes first
 
 ## Latest posts
 
-The Latest section loads the feed named in `data.js` (`site.feedUrl`) from akraetik.life. Check that the feed file name and its field names match what akraetik.life publishes. `js/latest.js` lists the names it accepts.
+The Latest section loads `https://akraetik.life/feeds/akraetik-com.js`, named in `data.js` (`site.feedUrl`). akraetik.life writes that file each time you send a post to akraetik.com. It shows the three newest posts. Until akraetik.life is live, the section says new posts will show up there.
 
 ## Featured video
 
