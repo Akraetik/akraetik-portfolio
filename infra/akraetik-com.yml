@@ -20,7 +20,7 @@ Parameters:
       (and www if IncludeWww is true). CloudFront only accepts us-east-1 certificates.
   GitHubRepo:
     Type: String
-    Default: Akraetik/akraetik-com
+    Default: Akraetik/akraetik-portfolio
     Description: owner/name of the GitHub repo allowed to deploy.
   GitHubBranch:
     Type: String
@@ -177,10 +177,18 @@ Resources:
             Principal:
               Federated: !If [CreateOidc, !Ref GitHubOidcProvider, !Ref ExistingOidcProviderArn]
             Action: sts:AssumeRoleWithWebIdentity
+            # GitHub sends the repo either as owner/name or with ID numbers,
+            # like owner@123/name@456. Accept both forms.
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepo}:ref:refs/heads/${GitHubBranch}'
+              StringLike:
+                token.actions.githubusercontent.com:sub:
+                  - !Sub 'repo:${GitHubRepo}:ref:refs/heads/${GitHubBranch}'
+                  - !Sub
+                    - 'repo:${Owner}@*/${Repo}@*:ref:refs/heads/${GitHubBranch}'
+                    - Owner: !Select [0, !Split ['/', !Ref GitHubRepo]]
+                      Repo: !Select [1, !Split ['/', !Ref GitHubRepo]]
       Policies:
         - PolicyName: deploy-site
           PolicyDocument:
