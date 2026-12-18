@@ -4,9 +4,9 @@ Same setup as your other sites: a private S3 bucket, CloudFront in front of it w
 
 You do these steps once. After that, merging a PR is the whole deploy.
 
-## 1. Make the GitHub repo
+## 1. The GitHub repo
 
-Create a private repo, for example `Akraetik/akraetik-com`. If you pick another name, use it in step 4 as `GitHubRepo`.
+The code lives in `Akraetik/akraetik-portfolio`. If it ever moves, use the new name in step 4 as `GitHubRepo`.
 
 ## 2. Get the HTTPS certificate
 
@@ -19,7 +19,7 @@ Create a private repo, for example `Akraetik/akraetik-com`. If you pick another 
 
 danielmckinlay.com already deploys from GitHub, so this account may have it.
 
-Open **IAM > Identity providers**. If `token.actions.githubusercontent.com` is listed, copy its ARN. If not, leave it. The template makes one.
+Open **IAM > Identity providers**. If `token.actions.githubusercontent.com` is listed, copy its ARN. If not, leave it. The template makes one. An account can only have one, so paste the ARN whenever it's listed.
 
 ## 4. Create the stack
 
@@ -27,7 +27,7 @@ Open **IAM > Identity providers**. If `token.actions.githubusercontent.com` is l
 2. Upload `infra/akraetik-com.yml`. Name the stack `akraetik-com`.
 3. Fill in:
    - `CertificateArn`: the ARN from step 2
-   - `GitHubRepo`: your repo, like `Akraetik/akraetik-com`
+   - `GitHubRepo`: `Akraetik/akraetik-portfolio` (already the default)
    - `ExistingOidcProviderArn`: the ARN from step 3, or empty
    - Leave the rest as they are.
 4. On the last page, tick the box that says CloudFormation may create IAM resources. That box is yours to tick. It allows the deploy role.
