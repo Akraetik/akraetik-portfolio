@@ -84,7 +84,7 @@
         '<p class="series-name">' + esc(one.name) + '</p>' +
         '<p class="series-blurb">' + esc(one.blurb) + '</p>' +
         '<div class="chips" role="group" aria-label="Filter by series">' +
-        ['all'].concat(one.series).map(function (s) {
+        (one.series.length ? ['all'].concat(one.series) : []).map(function (s) {
           return '<button type="button" class="chip" data-action="series" data-id="' + esc(s) + '" aria-pressed="' + (s === sel) + '">' + esc(s === 'all' ? 'All series' : s) + '</button>';
         }).join('') +
         '</div></div>'
@@ -99,7 +99,7 @@
       return '<section class="shelf-wrap" aria-labelledby="row-' + esc(t.id) + '" style="' + vars(t) + '">' +
         '<div class="shelf-head">' +
         '<div class="shelf-title"><h2 class="shelf-name" id="row-' + esc(t.id) + '">' + esc(t.name) + '</h2>' +
-        '<span class="shelf-count">' + list.length + (list.length === 1 ? ' video' : ' videos') + ' | Newest first</span></div>' +
+        '<span class="shelf-count">' + list.length + (list.length === 1 ? ' video' : ' videos') + (list.length ? ' | Newest first' : '') + '</span></div>' +
         '<div class="shelf-arrows">' +
         '<button type="button" class="arrow" data-action="prev" data-id="' + esc(t.id) + '" aria-label="Scroll ' + esc(t.name) + ' left">' + ARROW_L + '</button>' +
         '<button type="button" class="arrow arrow-next" data-action="next" data-id="' + esc(t.id) + '" aria-label="Scroll ' + esc(t.name) + ' right">' + ARROW_R + '</button>' +

@@ -20,8 +20,8 @@
         '<span class="card-name">' + esc(t.name) + '</span>' +
         '<span class="card-blurb">' + esc(t.blurb) + '</span>' +
         '<span class="card-grow"></span>' +
-        '<span class="card-series">' + esc(t.seriesList) + '</span>' +
-        '<span class="card-cta">See videos <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>' +
+        (t.seriesList ? '<span class="card-series">' + esc(t.seriesList) + '</span>' : '') +
+        '<span class="card-cta">' + (t.uploads ? 'See videos' : 'See topic') + ' <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>' +
         '</a>';
     }).join('');
   }
