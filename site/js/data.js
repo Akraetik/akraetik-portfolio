@@ -6,7 +6,8 @@
   Most videos goes first. Ties keep the order written here.
   The first four topics also color the headline words on the home page.
 
-  Text in square brackets, like the series names below, is a placeholder to fill in before launch.
+  Text in square brackets, like the series names below, is a placeholder. It stays hidden on the site
+  until you replace it with a real name. A topic with no videos says "Coming soon" on its card.
 */
 window.AKRAETIK = {
   site: {

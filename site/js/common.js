@@ -28,13 +28,15 @@
   }
 
   // Topics sorted by video count, most first. Ties keep the order in data.js.
+  // Series names still in [BRACKETS] never show. A topic with no videos says "Coming soon".
   function topics() {
     var counts = {};
     (D.videos || []).forEach(function (v) { counts[v.topic] = (counts[v.topic] || 0) + 1; });
     return D.topics.map(function (t, i) {
       var out = Object.assign({ uploads: counts[t.id] || 0, rank: i }, t);
-      out.status = t.status || (t.series.length + ' series');
-      out.seriesList = t.series.join(' | ');
+      out.series = t.series.filter(function (s) { return !/\[[^\]]*\]/.test(s); });
+      out.status = t.status || (!out.uploads ? 'Coming soon' : out.series.length ? out.series.length + ' series' : out.uploads + (out.uploads === 1 ? ' video' : ' videos'));
+      out.seriesList = out.series.join(' | ');
       return out;
     }).sort(function (a, b) { return (b.uploads - a.uploads) || (a.rank - b.rank); });
   }

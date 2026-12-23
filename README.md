@@ -77,4 +77,4 @@ Every merge to `main` uploads `site/` to S3 and clears the CloudFront cache. The
 
 ## Before launch
 
-Search the site for `[` to find placeholders. The deploy workflow lists them too. Right now they are the series names in `data.js` marked `[SERIES NAME]`. Channel links that are still empty show "Link coming soon" on their own.
+Search the site for `[` to find placeholders. The deploy workflow lists them too. Right now they are the series names in `data.js` marked `[SERIES NAME]`. They stay hidden on the site until you replace them. Channel links that are still empty show "Link coming soon" on their own.
